@@ -12,7 +12,7 @@ assert.deepEqual(d.generators.map(g => g.id), ['sd14','sd15','wukong','midjourne
 for (const g of d.generators) {
   assert.equal(g.a, r3(A[g.id][2]), `${g.id}.a`);
   assert.equal(g.b, r3(B[g.id][2]), `${g.id}.b`);
-  assert.equal(g.seen, g.id === 'sd14' || g.id === 'sd15', `${g.id}.seen`);
+  assert.equal(g.seen, ['sd14','sd15','wukong'].includes(g.id), `${g.id}.seen`);
 }
 const by = Object.fromEntries(d.generators.map(g => [g.id, g]));
 assert.equal(by.biggan.a, 0.376); assert.equal(by.midjourney.b, 0.907);
@@ -21,5 +21,10 @@ if (existsSync('index.html') && readFileSync('index.html', 'utf8').includes('<!-
   const html = readFileSync('index.html', 'utf8').split('<!-- bars:start -->')[1].split('<!-- bars:end -->')[0];
   const vals = [...html.matchAll(/data-auc="([\d.]+)"/g)].map(m => Number(m[1]));
   assert.deepEqual(vals, d.generators.flatMap(g => [g.a, g.b]), 'bars in index.html drift from data');
+}
+if (existsSync('deepfake.html') && readFileSync('deepfake.html', 'utf8').includes('<!-- table:start -->')) {
+  const t = readFileSync('deepfake.html', 'utf8').split('<!-- table:start -->')[1].split('<!-- table:end -->')[0];
+  const vals = [...t.matchAll(/<td class="num">([\d.]+)<\/td>/g)].map(m => Number(m[1]));
+  assert.deepEqual(vals, d.generators.flatMap(g => [g.a, g.b]), 'table in deepfake.html drifts from data');
 }
 console.log('check-data: ok');

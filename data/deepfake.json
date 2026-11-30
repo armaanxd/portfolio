@@ -17,7 +17,7 @@
     {
       "id": "wukong",
       "label": "Wukong",
-      "seen": false,
+      "seen": true,
       "a": 0.976,
       "b": 0.959
     },

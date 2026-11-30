@@ -1,2 +1,86 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Deepfake detector write-up</title></head><body></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Deepfake detector write-up · Armaan Singh</title>
+<meta name="description" content="A fine-tuned CNN against a frozen CLIP probe, trained on one image generator and tested on eight. Results, the file-format shortcut, and where both models fail.">
+<meta name="theme-color" content="#140A0E">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="scrollcraft.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="wu">
+
+<header class="wu__bar"><a href="index.html#breaks">Back to the portfolio</a> <a href="https://github.com/armaanxd/deepfake-detector">Code on GitHub</a></header>
+
+<main class="wu__main">
+  <article>
+    <p class="wu__kicker">Write-up · November 2026</p>
+    <h1 class="wu__title">Does a deepfake detector still work on fakes it has never seen?</h1>
+    <p class="wu__lede">I trained two detectors on images from one generator, Stable Diffusion 1.4, and tested both on eight. The fine-tuned CNN was slightly better at home and fell apart away from it. A linear probe on frozen CLIP features held up much better, but not everywhere.</p>
+
+    <h2>Setup</h2>
+    <ul>
+      <li><strong>Data:</strong> <a href="https://github.com/GenImage-Dataset/GenImage">GenImage</a>. Real ImageNet photos, plus fakes from eight generators.</li>
+      <li><strong>Training:</strong> SD 1.4 only, 5,000 real and 5,000 fake images.</li>
+      <li><strong>Testing:</strong> about 1,000 held-out images per generator, half real and half fake. Train and test files never overlap (checked by hash). SD 1.5 and Wukong are SD-based, so I count them as the same family. Midjourney, GLIDE, VQDM, ADM and BigGAN are the real test.</li>
+      <li><strong>Model A:</strong> ConvNeXt-Tiny, fine-tuned end to end.</li>
+      <li><strong>Model B:</strong> CLIP ViT-L/14 kept frozen, with a logistic-regression probe on its image features.</li>
+      <li><strong>Metric:</strong> AUC, the chance that a random fake scores higher than a random real image. 1.0 is perfect, 0.5 is a coin flip, and below 0.5 the scores are upside down.</li>
+    </ul>
+
+    <h2>Results</h2>
+    <div class="wu__table">
+      <table>
+        <thead><tr><th scope="col">Generator</th><th scope="col">A: ConvNeXt</th><th scope="col">B: CLIP probe</th></tr></thead>
+        <tbody><!-- table:start -->
+        <tr><th scope="row">SD 1.4 <small>trained on</small></th><td class="num">0.995</td><td class="num">0.986</td></tr>
+        <tr><th scope="row">SD 1.5 <small>same family</small></th><td class="num">0.993</td><td class="num">0.984</td></tr>
+        <tr><th scope="row">Wukong <small>same family</small></th><td class="num">0.976</td><td class="num">0.959</td></tr>
+        <tr><th scope="row">Midjourney</th><td class="num">0.702</td><td class="num">0.907</td></tr>
+        <tr><th scope="row">GLIDE</th><td class="num">0.581</td><td class="num">0.877</td></tr>
+        <tr><th scope="row">VQDM</th><td class="num">0.569</td><td class="num">0.716</td></tr>
+        <tr class="flip"><th scope="row">ADM</th><td class="num">0.467</td><td class="num">0.699</td></tr>
+        <tr class="flip"><th scope="row">BigGAN</th><td class="num">0.376</td><td class="num">0.675</td></tr>
+        <!-- table:end --></tbody>
+      </table>
+    </div>
+    <p>A wins on its home ground by less than 0.02 AUC. Everywhere else B wins, often by a lot: Midjourney 0.91 against 0.70, GLIDE 0.88 against 0.58. A is below chance on ADM and BigGAN, which means it rates those fakes as more real than the real photos. B is still weak on ADM, VQDM and BigGAN.</p>
+
+    <h2>The shortcut I had to rule out first</h2>
+    <p>In the raw dataset the real photos are JPEGs and most fakes are PNGs. A model could get a perfect score by reading the file format and never look at the picture. To check, I trained a small classifier on file metadata only: format, size, byte count and the JPEG quantisation table. On the raw files it scored <span class="num">1.00</span> AUC.</p>
+    <p>So I resized every image to 224 by 224 and saved it as a JPEG, and JPEG-compressed the fakes first at a random quality so they carry the same artefacts as the real photos. After that, metadata alone scored <span class="num">0.52</span>, close to chance. As a second check, B's scores with and without this format matching agree within about 0.01 AUC on every generator except BigGAN, so B isn't just detecting compression.</p>
+
+    <h2>Ranking survives, the threshold doesn't</h2>
+    <p>B's AUC stays well above its accuracy at a 0.5 cut-off, and the gap grows the further a generator is from SD 1.4: 0.05 on SD 1.4, 0.16 on BigGAN. At 0.5 it catches 94% of SD 1.4 fakes but only 9% of BigGAN fakes. B still orders the images sensibly, but a threshold learned on one generator doesn't carry over to the others, and in the real world you don't know which generator you're facing.</p>
+
+    <h2>What failed</h2>
+    <p>Each grid shows a model's 20 most confident mistakes, labelled generator, true label and score. I checked every pattern below against the score files.</p>
+    <figure class="wu__fig wu__fig--pair">
+      <img src="assets/deepfake/errors_A.webp" width="1200" height="1080" alt="Model A's 20 most confident mistakes: 15 BigGAN fakes, small soft animals and objects on plain backgrounds, all scored 0.00." loading="lazy">
+      <img src="assets/deepfake/errors_B.webp" width="1200" height="1080" alt="Model B's 20 most confident mistakes: mostly ADM and VQDM fakes of busy everyday scenes, foliage, crowds and people, all scored 0.00." loading="lazy">
+      <figcaption>Left: model A. Right: model B.</figcaption>
+    </figure>
+    <ol class="wu__findings">
+      <li><strong>Every confident mistake is a missed fake, never a false alarm.</strong> All 40 images are fakes that the models called real. False alarms stay low and flat: A flags 1 to 4% of real photos, B 6 to 9%. Anything that doesn't look like SD 1.4 falls back to "real".</li>
+      <li><strong>A is confidently wrong. B is mostly unsure.</strong> A misses all 500 BigGAN fakes and gives 462 of them a score below 0.01. B also misses 455, but only 67 of them score that low. B's misses sit closer to the line, which matches the threshold problem above.</li>
+      <li><strong>The two models fail on different images.</strong> A's worst cases are 15 BigGAN fakes: small, soft, smeared animals on plain backgrounds. B's are mostly ADM and VQDM fakes of busy everyday snapshots, like foliage, crowds and people. My reading, which I haven't tested: A learned SD 1.4's texture fingerprint, while B judges content, so fakes with realistic snapshot content fool it.</li>
+    </ol>
+
+    <h2>Limitations</h2>
+    <ul>
+      <li>BigGAN is sensitive to preprocessing (0.675 AUC with format matching, 0.524 without) and weak either way. Its images are 128px and get upscaled, which may matter more than anything the model learned.</li>
+      <li>One training run per model, so there are no confidence intervals. Small gaps, like A against B on SD 1.5, mean nothing.</li>
+      <li>Images only. Nothing re-compressed by a social app, edited or screenshotted.</li>
+    </ul>
+
+    <p class="wu__credit">Images from GenImage (Zhu et al.), licensed CC BY-NC-SA and shown here for non-commercial research. Full method, code and reproduction steps are in the <a href="https://github.com/armaanxd/deepfake-detector">repository</a>.</p>
+    <p class="wu__back"><a class="btn btn--solid" href="mailto:armaan3371@gmail.com">Email me</a> <a class="btn" href="index.html">Back to the portfolio</a></p>
+  </article>
+</main>
+</body>
+</html>
