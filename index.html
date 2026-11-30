@@ -1,7 +1,59 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><title>Armaan Singh · ML engineer</title></head>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Armaan Singh · ML engineer</title>
+<meta name="description" content="ML engineer. I build models, then test where they break. QuestFit, a deepfake detector tested on eight generators, and more.">
+<meta name="theme-color" content="#140A0E">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="scrollcraft.css">
+<link rel="stylesheet" href="site.css">
+</head>
 <body>
-<h1>Armaan Singh</h1>
+
+<span data-sc-progress></span>
+
+<nav class="folio" aria-label="Chapters">
+  <a class="folio__now" href="#top"><span class="folio__n">00</span> <span class="folio__t">Title</span></a>
+  <ol class="folio__list">
+    <li><a href="#questfit">01 QuestFit</a></li>
+    <li><a href="#breaks">02 Where models break</a></li>
+    <li><a href="#work">03 Other work</a></li>
+    <li><a href="#contact">04 Contact</a></li>
+  </ol>
+</nav>
+
+<main id="top">
+
+  <!-- 0 · TITLE PAGE: pin + parallax. The sun sets behind the ridge as you scroll. -->
+  <section class="title" data-sc-act="pin" data-sc-span="1.5" data-folio="00|Title">
+    <div data-sc-stage class="title__stage">
+      <div class="title__sky" aria-hidden="true"></div>
+      <img class="title__sun" src="assets/hero/sun.svg" alt="" data-sc-parallax="2.4">
+      <div class="title__haze" aria-hidden="true" data-sc-parallax="0.9"></div>
+      <img class="title__far" src="assets/hero/ridge-far.svg" alt="" data-sc-parallax="0.5">
+      <img class="title__near" src="assets/hero/ridge-near.svg" alt="" data-sc-parallax="-0.9">
+      <div class="title__copy" data-sc-cue="0 0.82 0">
+        <p class="title__kicker">Portfolio, 2026</p>
+        <h1 class="title__name">Armaan Singh</h1>
+        <p class="title__lede">ML engineer. I build models, then test where they break.</p>
+        <p class="title__links">
+          <a class="btn btn--solid" href="mailto:armaan3371@gmail.com">Email me</a>
+          <a class="btn" href="assets/Armaan_Singh_Resume.pdf">Resume</a>
+          <a class="btn" href="https://github.com/armaanxd">GitHub</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="scrollcraft.js"></script>
+<script>ScrollCraft.mount(document.body);</script>
+<script src="site.js"></script>
 </body>
 </html>

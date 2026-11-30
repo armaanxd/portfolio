@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Armaan Singh – Resume</title>
+<style>
+  @page { size: A4; margin: 12mm 14mm 10mm; }
+  :root { --ink: #1b2330; --muted: #5b6573; --accent: #0b6e63; --rule: #d6dde3; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font: 9.1pt/1.32 "Avenir Next", "Helvetica Neue", Arial, sans-serif; color: var(--ink); background: #fff; }
+  a { color: inherit; text-decoration: none; }
+
+  header { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 7pt; border-bottom: 2pt solid var(--accent); }
+  h1 { font-size: 23pt; font-weight: 700; letter-spacing: 0.04em; line-height: 1; }
+  .title { margin-top: 4pt; color: var(--accent); font-weight: 600; font-size: 10.2pt; }
+  .contact { text-align: right; color: var(--muted); font-size: 8.8pt; line-height: 1.5; }
+
+  section { margin-top: 7pt; }
+  h2 { font-size: 8.6pt; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent);
+       display: flex; align-items: center; gap: 8pt; margin-bottom: 4pt; }
+  h2::after { content: ""; flex: 1; height: 0.75pt; background: var(--rule); }
+
+  .entry { margin-top: 4pt; break-inside: avoid; }
+  .entry:first-of-type { margin-top: 0; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; }
+  .row b { font-weight: 600; font-size: 9.8pt; }
+  .row .sub { color: var(--muted); font-weight: 500; }
+  .row .meta { color: var(--muted); font-size: 8.5pt; white-space: nowrap; }
+  .stack { color: var(--accent); font-size: 8.4pt; font-weight: 500; }
+
+  ul { list-style: none; margin-top: 1.5pt; }
+  li { position: relative; padding-left: 10pt; margin-top: 1pt; }
+  li::before { content: ""; position: absolute; left: 1.5pt; top: 0.6em; width: 3pt; height: 3pt; border-radius: 50%; background: var(--accent); }
+  li strong { font-weight: 600; }
+
+  .skills { display: grid; grid-template-columns: max-content 1fr; column-gap: 10pt; row-gap: 1.5pt; }
+  .skills dt { font-weight: 600; }
+  .skills dd { color: var(--ink); }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>ARMAAN SINGH</h1>
+    <div class="title">Machine Learning Engineer · Computer Vision, LLMs &amp; RAG</div>
+  </div>
+  <div class="contact">
+    <a href="mailto:armaan3371@gmail.com">armaan3371@gmail.com</a><br>
+    <a href="https://github.com/armaanxd">github.com/armaanxd</a> · India (open to remote)
+  </div>
+</header>
+
+<section>
+  <h2>Summary</h2>
+  <p>Machine learning engineer focused on training, rigorous evaluation and production delivery of ML models. Achieved 0.91 AUC with a frozen CLIP probe for deepfake detection on an unseen generator (Midjourney), outperforming a fine-tuned CNN (0.70 AUC). Builds and deploys ML services using PyTorch, Hugging Face and FastAPI.</p>
+</section>
+
+<section>
+  <h2>Education</h2>
+  <div class="row"><span><b>B.Tech in Bioinformatics</b> <span class="sub">· Amity University, New Delhi · GPA 7.5/10</span></span><span class="meta">Oct 2022 – Jun 2026</span></div>
+  <div class="row" style="margin-top:2pt"><span><b>High School Diploma</b> <span class="sub">· Sachdeva Public School, New Delhi</span></span><span class="meta">Jul 2021</span></div>
+</section>
+
+<section>
+  <h2>Skills</h2>
+  <dl class="skills">
+    <dt>Languages</dt><dd>Python, TypeScript, JavaScript, SQL</dd>
+    <dt>ML &amp; Data</dt><dd>PyTorch, TensorFlow/Keras, scikit-learn, XGBoost, Hugging Face Transformers, Pandas, NumPy</dd>
+    <dt>LLM &amp; RAG</dt><dd>Ollama, Llama 3.1, embeddings, chunking, vector retrieval, cited answers</dd>
+    <dt>Methods</dt><dd>Feature engineering and selection, data preprocessing, model evaluation, bioinformatics analysis</dd>
+    <dt>Apps &amp; Deploy</dt><dd>FastAPI, Next.js, Tailwind CSS, SQLite/SQLAlchemy, Docker, Capacitor (Android), three.js, Cloudflare Pages, Git/GitHub</dd>
+  </dl>
+</section>
+
+<section>
+  <h2>Experience</h2>
+  <div class="entry">
+    <div class="row"><span><b>Machine Learning Intern</b> <span class="sub">· Ardent Computech Pvt. Ltd.</span></span><span class="meta">Dec 2025 – Jun 2026</span></div>
+    <ul>
+      <li>Developed a real-time spam filter end to end: text cleaning, feature engineering, model training and evaluation.</li>
+      <li>Benchmarked several ML algorithms and tuned preprocessing to improve precision and recall.</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <div class="row"><span><b>Student Research Intern</b> <span class="sub">· Amity University</span></span><span class="meta">May 2024 – Jul 2024</span></div>
+    <ul>
+      <li>Analysed female-infertility gene-expression datasets from GEO using reproducible preprocessing and normalisation.</li>
+      <li>Produced volcano plots, heatmaps and bar charts, then exported structured results for faculty review.</li>
+      <li>Summarised expression patterns into concise biological findings.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Projects</h2>
+  <div class="entry">
+    <div class="row"><span><b>Deepfake Image Detector</b> <span class="stack">PyTorch · CLIP · scikit-learn</span></span><a class="meta" href="https://github.com/armaanxd/deepfake-detector">github.com/armaanxd/deepfake-detector</a></div>
+    <ul>
+      <li>Built a deepfake-image detector trained on one generator and tested on 8; a frozen CLIP ViT-L/14 linear probe reached <strong>0.91 AUC</strong> on unseen Midjourney and <strong>0.88</strong> on GLIDE versus 0.70 and 0.58 for a fine-tuned ConvNeXt-Tiny, and ruled out a file-format shortcut (metadata-only AUC 1.00 on raw files, 0.52 after matching).</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <div class="row"><span><b>DocuVault</b> <span class="sub">· Private PDF RAG Search</span> <span class="stack">Next.js · TypeScript · SQLite · Ollama</span></span><a class="meta" href="https://github.com/armaanxd/docuvault">github.com/armaanxd/docuvault</a></div>
+    <ul>
+      <li>Built a local-first RAG app: upload PDFs, index their text, and ask questions answered by local Ollama models.</li>
+      <li>Implemented PDF extraction, chunking, embeddings, cosine-similarity retrieval, active-document prioritisation and source-cited answers.</li>
+      <li>Built a dashboard with document management, AI chat, evidence citations and chat history persisted in SQLite.</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <div class="row"><span><b>QuestFit</b> <span class="sub">· Gamified Fitness App for Android</span> <span class="stack">JavaScript · Capacitor · three.js</span></span><a class="meta" href="https://questfit-evj.pages.dev">questfit-evj.pages.dev</a></div>
+    <ul>
+      <li>Designed and shipped an Android app that turns daily steps and workouts (via Health Connect) into an RPG with XP, levels, streaks and penalties.</li>
+      <li>Built a 3D animated companion character (three.js, VRM) with procedural motion and level-based dialogue.</li>
+      <li>Diagnosed an out-of-memory crash on a Samsung S23 (<strong>2.6 GB</strong> process) and cut GPU memory to about <strong>500 MB</strong>, stable under stress testing.</li>
+      <li>Released a signed APK through a self-built product website deployed on Cloudflare Pages.</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <div class="row"><span><b>Clinical Trial Matcher</b> <span class="stack">FastAPI · SQLAlchemy · Docker</span></span><a class="meta" href="https://github.com/armaanxd/clinical-trial-matcher">github.com/armaanxd/clinical-trial-matcher</a></div>
+    <ul>
+      <li>Built a service that parses patient summaries, queries ClinicalTrials.gov, ranks relevant trials and explains eligibility signals.</li>
+      <li>Added filters, saved cases, structured eligibility review and SQLite persistence for revisiting shortlists.</li>
+      <li>Added PDF report export and containerised the app with Docker.</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <div class="row"><span><b>Biomedical ML Project Suite</b> <span class="stack">Genomics · Time Series · NLP · Drug Discovery</span></span><a class="meta" href="https://github.com/armaanxd">github.com/armaanxd</a></div>
+    <ul>
+      <li>LSTM glucose forecasting on 17,280 CGM readings: <strong>MAE 4.04 mg/dL, R² 0.9654</strong>.</li>
+      <li>TCGA-BRCA RNA-seq cancer subtype classification: <strong>87.45% accuracy</strong>.</li>
+      <li>Fine-tuned BioBERT for disease named-entity recognition: <strong>F1 0.8758</strong>.</li>
+      <li>RDKit + XGBoost drug-target affinity model: <strong>R² 0.757</strong>, with chemically interpretable feature importance.</li>
+    </ul>
+  </div>
+</section>
+
+</body>
+</html>

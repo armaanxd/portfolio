@@ -1,0 +1,64 @@
+:root {
+  --sc-canvas:     #140A0E;
+  --sc-surface:    #1E0F16;
+  --sc-ink:        #F8EADF;
+  --sc-ink-soft:   #C2A699;
+  --sc-accent:     #F97316;
+  --sc-accent-ink: #140A0E;
+  --sc-font-display: "Fraunces", Georgia, serif;
+  --sc-font-text:    "IBM Plex Sans", system-ui, sans-serif;
+  --sc-font-mono:    "IBM Plex Sans", system-ui, sans-serif;
+  /* data colours: ConvNeXt (orange), CLIP (purple), below chance (red) */
+  --cnn: #F97316; --clip: #A855F7; --fail: #EF4444; --sun-light: #FDBA74;
+  --night: #0E070B;
+}
+html { background: var(--sc-canvas); color-scheme: dark; }
+body { background: var(--sc-canvas); color: var(--sc-ink); font-family: var(--sc-font-text); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 3px; border-radius: 4px; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* ── Folio: chapter number + title in the margin ───────────────────── */
+.folio { position: fixed; z-index: 20; left: clamp(0.75rem, 1.6vw, 1.75rem); top: 50%;
+  transform: translateY(-50%) rotate(180deg); writing-mode: vertical-rl;
+  font-size: var(--sc-t-xs); letter-spacing: var(--sc-track-wide); text-transform: uppercase; color: var(--sc-ink-soft); }
+.folio a { text-decoration: none; }
+.folio__n { color: var(--sc-accent); font-weight: 600; }
+.folio__list { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; padding: 0; }
+.folio__list:focus-within { position: static; width: auto; height: auto; clip-path: none; display: flex; gap: 1rem; list-style: none; }
+@media (max-width: 1099px) {
+  .folio { top: 0; left: 0; right: 0; transform: none; writing-mode: horizontal-tb;
+    padding: 0.65rem var(--sc-gutter); background: color-mix(in oklab, var(--night) 82%, transparent);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+}
+
+/* ── Buttons ───────────────────────────────────────────────────────── */
+.btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.15rem; border-radius: var(--sc-r-pill);
+  border: 1px solid var(--sc-hairline-strong); text-decoration: none; font-weight: 500; font-size: var(--sc-t-sm);
+  white-space: nowrap; transition: background-color 150ms ease-out, border-color 150ms ease-out; }
+.btn:hover { border-color: var(--sc-ink-soft); background: color-mix(in oklab, var(--sc-ink) 6%, transparent); }
+.btn--solid { background: var(--sc-accent); color: var(--sc-accent-ink); border-color: var(--sc-accent); font-weight: 600; }
+.btn--solid:hover { background: var(--sun-light); border-color: var(--sun-light); }
+
+/* ── 0 · Title page ────────────────────────────────────────────────── */
+.title__stage { height: 100svh; overflow: hidden; }
+.title__sky { position: absolute; inset: 0;
+  background: linear-gradient(180deg, var(--night) 0%, #2A0D22 38%, #5B1631 58%, #B8302F 72%, #F0702A 80%, #F9A35A 84%); }
+.title__sun { position: absolute; width: min(36vmin, 340px); aspect-ratio: 1; left: 62%; top: 58%; will-change: transform; }
+.title__haze { position: absolute; left: 0; right: 0; top: 70%; height: 16%;
+  background: linear-gradient(180deg, transparent, color-mix(in oklab, #F9A35A 35%, transparent) 55%, transparent); }
+.title__far, .title__near { position: absolute; left: -6%; width: 112%; max-width: none; will-change: transform; }
+.title__far { top: 70%; height: 34%; }
+.title__near { top: 80%; height: 30%; }
+.title__copy { position: absolute; z-index: 2; left: max(var(--sc-gutter), 5.5rem); top: 17svh; max-width: 40rem; }
+.title__kicker { margin: 0 0 1.25rem; font-size: var(--sc-t-xs); letter-spacing: var(--sc-track-wide); text-transform: uppercase; color: var(--sun-light); }
+.title__name { margin: 0; font-family: var(--sc-font-display); font-weight: 600; font-size: var(--sc-t-4xl);
+  line-height: var(--sc-leading-none); letter-spacing: var(--sc-track-tight); }
+.title__lede { margin: 1.25rem 0 2rem; font-size: var(--sc-t-lg); line-height: 1.45; color: var(--sc-ink); max-width: 30ch; }
+.title__links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0; }
+@media (max-width: 1099px) { .title__copy { left: var(--sc-gutter); right: var(--sc-gutter); top: 15svh; } }
+@media (max-width: 700px) {
+  .title__name { font-size: var(--sc-t-3xl); }
+  .title__sun { left: 38%; top: 62%; width: 50vw; }
+  .title__far { top: 72%; } .title__near { top: 82%; }
+}
