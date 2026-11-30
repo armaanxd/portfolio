@@ -155,3 +155,40 @@ a { color: inherit; }
   .gen--flip .bar--a::after { content: "below chance"; left: calc(100% + 2.3rem); }
   .df__chart figcaption { display: none; }
 }
+
+/* ── 4 · Other work ────────────────────────────────────────────────── */
+.work { background: var(--sc-canvas); padding-top: clamp(4rem, 8vw, 7rem); }
+.work__wrap { padding-left: max(var(--sc-gutter), 6rem); }
+.work__title { margin: 0 0 2rem; font-family: var(--sc-font-display); font-weight: 600; font-size: var(--sc-t-2xl); letter-spacing: var(--sc-track-snug); }
+.work__list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--sc-hairline-strong); }
+.work__list li { border-bottom: 1px solid var(--sc-hairline-strong); }
+.work__list a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto; gap: 1rem 3rem; align-items: baseline;
+  padding: 1.75rem 0; text-decoration: none; transition: background-color 150ms ease-out; }
+.work__list a:hover { background: color-mix(in oklab, var(--sc-ink) 4%, transparent); }
+.work__name { font-family: var(--sc-font-display); font-size: var(--sc-t-xl); line-height: 1.1; letter-spacing: var(--sc-track-snug); }
+.work__what { color: var(--sc-ink-soft); line-height: 1.6; max-width: 56ch; }
+.work__what .num { color: var(--sc-ink); }
+.work__go { font-size: var(--sc-t-sm); font-weight: 500; color: var(--sc-accent); }
+.work__go::after { content: " \2197"; }
+.work__also { margin: 2rem 0 0; color: var(--sc-ink-soft); max-width: 70ch; line-height: 1.6; font-size: var(--sc-t-sm); }
+@media (max-width: 1099px) { .work__wrap { padding-left: var(--sc-gutter); } }
+@media (max-width: 760px) { .work__list a { grid-template-columns: 1fr; gap: 0.5rem; padding: 1.4rem 0; } }
+
+/* ── 5 · Close: orange colophon plate ──────────────────────────────── */
+.close { background: var(--sc-accent); color: var(--sc-accent-ink); padding-block: clamp(4.5rem, 10vw, 9rem) 2.5rem; }
+.close__wrap { padding-left: max(var(--sc-gutter), 6rem); }
+.close ::selection { background: var(--sc-accent-ink); color: var(--sc-accent); }
+.close :focus-visible { outline-color: var(--sc-accent-ink); }
+.close__title { margin: 0; max-width: 18ch; font-family: var(--sc-font-display); font-weight: 600; font-size: var(--sc-t-3xl);
+  line-height: var(--sc-leading-tight); letter-spacing: var(--sc-track-tight); }
+.close__text { margin: 2rem 0 3rem; max-width: 40ch; font-size: var(--sc-t-lg); line-height: 1.5; }
+.close__text a { font-weight: 600; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
+.close__text a:hover { text-decoration-thickness: 3px; }
+.close__facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 4rem; margin: 0; max-width: 62rem;
+  border-top: 1px solid color-mix(in oklab, var(--sc-accent-ink) 35%, transparent); padding-top: 1.5rem; }
+.close__facts dt { font-size: var(--sc-t-xs); letter-spacing: var(--sc-track-wide); text-transform: uppercase; font-weight: 600; margin-bottom: 0.4rem; }
+.close__facts dd { margin: 0; line-height: 1.6; }
+.close__colophon { margin: 4rem 0 0; font-size: var(--sc-t-xs); }
+@media (max-width: 1099px) { .close__wrap { padding-left: var(--sc-gutter); } }
+@media (max-width: 760px) { .close__facts { grid-template-columns: 1fr; gap: 1.25rem; } }
+@media (min-width: 1100px) { .folio--plate, .folio--plate .folio__n { color: var(--sc-accent-ink); } }

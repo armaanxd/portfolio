@@ -12,6 +12,7 @@ document.documentElement.classList.add('js');
         now.querySelector('.folio__n').textContent = f[0];
         now.querySelector('.folio__t').textContent = f[1];
         now.setAttribute('href', '#' + (e.target.id || 'top'));
+        document.querySelector('.folio').classList.toggle('folio--plate', e.target.id === 'contact');
       });
     }, { rootMargin: '-45% 0px -45% 0px' });
     chapters.forEach(function (c) { io.observe(c); });
