@@ -19,7 +19,7 @@ if (process.argv.includes('--html')) {
   const f = (v) => v.toFixed(2);
   const rows = data.generators.map((g, i) => `
           <li class="gen${g.seen ? ' gen--seen' : ''}${g.a < 0.5 ? ' gen--flip' : ''}" style="--i:${i}">
-            <span class="gen__name">${g.label}${g.seen ? '<small>trained on</small>' : ''}</span>
+            <span class="gen__name">${g.label}${g.id === 'sd14' ? '<small>trained on</small>' : g.seen ? '<small>same family</small>' : ''}</span>
             <span class="bar bar--a" data-auc="${g.a}" style="--v:${g.a}"><b>${f(g.a)}</b></span>
             <span class="bar bar--b" data-auc="${g.b}" style="--v:${g.b}"><b>${f(g.b)}</b></span>
           </li>`).join('');

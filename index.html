@@ -75,6 +75,74 @@
     </div>
   </section>
 
+  <!-- 2 · INTERTITLE: authored silence before the peak. -->
+  <section class="breath sc-section" data-sc-act="flow" data-folio="02|Where models break">
+    <div class="sc-wrap breath__wrap" data-sc-in>
+      <p class="breath__line" data-sc-kinetic="lines">Shipping an app taught me to test on the real device. Then I asked a model the same question: does it still work somewhere new?</p>
+    </div>
+  </section>
+
+  <!-- 3 · PEAK: pinned. Generators arrive under the scroll; the fine-tuned CNN sinks below chance, CLIP holds. -->
+  <section id="breaks" class="df" data-sc-act="pin" data-sc-span="3.6" data-folio="02|Where models break">
+    <div data-sc-stage class="df__stage">
+      <div class="df__text">
+        <h2 class="df__title">Trained on one generator. Tested on eight.</h2>
+        <p class="df__dek">A deepfake detector only matters on fakes it has never seen. I trained two models on Stable Diffusion 1.4 images, then tested both on eight generators from the GenImage dataset.</p>
+        <p class="df__legend"><span class="key key--a">ConvNeXt, fine-tuned</span> <span class="key key--b">CLIP ViT-L/14, frozen probe</span></p>
+        <div class="df__end">
+          <p><strong>One more catch.</strong> File metadata alone scored <span class="num">1.00</span> AUC, so a model could have learned JPEG settings instead of fakes. After I matched formats it fell to <span class="num">0.52</span>. The scores here measure the images.</p>
+          <p class="df__links"><a class="btn btn--solid" href="deepfake.html">Read the write-up</a> <a class="btn" href="https://github.com/armaanxd/deepfake-detector">Code</a></p>
+        </div>
+      </div>
+      <figure class="df__chart" aria-label="AUC per generator for both models">
+        <div class="df__scale" aria-hidden="true"><span style="--x:0">0</span><span class="df__coin" style="--x:.5">0.5 coin flip</span><span style="--x:1">1.0</span></div>
+        <ol class="df__rows"><!-- bars:start -->
+          <li class="gen gen--seen" style="--i:0">
+            <span class="gen__name">SD 1.4<small>trained on</small></span>
+            <span class="bar bar--a" data-auc="0.995" style="--v:0.995"><b>0.99</b></span>
+            <span class="bar bar--b" data-auc="0.986" style="--v:0.986"><b>0.99</b></span>
+          </li>
+          <li class="gen gen--seen" style="--i:1">
+            <span class="gen__name">SD 1.5<small>same family</small></span>
+            <span class="bar bar--a" data-auc="0.993" style="--v:0.993"><b>0.99</b></span>
+            <span class="bar bar--b" data-auc="0.984" style="--v:0.984"><b>0.98</b></span>
+          </li>
+          <li class="gen" style="--i:2">
+            <span class="gen__name">Wukong</span>
+            <span class="bar bar--a" data-auc="0.976" style="--v:0.976"><b>0.98</b></span>
+            <span class="bar bar--b" data-auc="0.959" style="--v:0.959"><b>0.96</b></span>
+          </li>
+          <li class="gen" style="--i:3">
+            <span class="gen__name">Midjourney</span>
+            <span class="bar bar--a" data-auc="0.702" style="--v:0.702"><b>0.70</b></span>
+            <span class="bar bar--b" data-auc="0.907" style="--v:0.907"><b>0.91</b></span>
+          </li>
+          <li class="gen" style="--i:4">
+            <span class="gen__name">GLIDE</span>
+            <span class="bar bar--a" data-auc="0.581" style="--v:0.581"><b>0.58</b></span>
+            <span class="bar bar--b" data-auc="0.877" style="--v:0.877"><b>0.88</b></span>
+          </li>
+          <li class="gen" style="--i:5">
+            <span class="gen__name">VQDM</span>
+            <span class="bar bar--a" data-auc="0.569" style="--v:0.569"><b>0.57</b></span>
+            <span class="bar bar--b" data-auc="0.716" style="--v:0.716"><b>0.72</b></span>
+          </li>
+          <li class="gen gen--flip" style="--i:6">
+            <span class="gen__name">ADM</span>
+            <span class="bar bar--a" data-auc="0.467" style="--v:0.467"><b>0.47</b></span>
+            <span class="bar bar--b" data-auc="0.699" style="--v:0.699"><b>0.70</b></span>
+          </li>
+          <li class="gen gen--flip" style="--i:7">
+            <span class="gen__name">BigGAN</span>
+            <span class="bar bar--a" data-auc="0.376" style="--v:0.376"><b>0.38</b></span>
+            <span class="bar bar--b" data-auc="0.675" style="--v:0.675"><b>0.68</b></span>
+          </li>
+          <!-- bars:end --></ol>
+        <figcaption>AUC on about 1,000 test images per generator. 1.0 is perfect, 0.5 is guessing.</figcaption>
+      </figure>
+    </div>
+  </section>
+
 </main>
 
 <script src="scrollcraft.js"></script>

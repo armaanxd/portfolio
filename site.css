@@ -88,3 +88,70 @@ a { color: inherit; }
   .qf__notes { grid-column: 1 / -1; margin: 0.5rem 0 0; gap: 0.7rem; font-size: var(--sc-t-sm); }
   .qf__links { grid-column: 1 / -1; }
 }
+
+/* ── 2 · Intertitle ────────────────────────────────────────────────── */
+.breath { background: var(--night); padding-block: clamp(5rem, 14vw, 12rem); }
+.breath__wrap { padding-left: max(var(--sc-gutter), 6rem); }
+.breath__line { margin: 0; max-width: 24ch; font-family: var(--sc-font-display); font-weight: 400; font-size: var(--sc-t-2xl);
+  line-height: 1.12; letter-spacing: var(--sc-track-snug); }
+
+/* ── 3 · The peak ──────────────────────────────────────────────────── */
+.df__stage { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(2rem, 5vw, 6rem); align-items: center;
+  padding: 4rem var(--sc-gutter) 2.5rem max(var(--sc-gutter), 6rem); background: var(--night); }
+.df__title { margin: 0; font-family: var(--sc-font-display); font-weight: 600; font-size: var(--sc-t-2xl);
+  line-height: var(--sc-leading-tight); letter-spacing: var(--sc-track-snug); max-width: 16ch; }
+.df__dek { margin: 1rem 0 1.25rem; color: var(--sc-ink-soft); line-height: 1.6; max-width: 46ch; }
+.df__legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin: 0 0 1.5rem; font-size: var(--sc-t-sm); }
+.key::before { content: ""; display: inline-block; width: 0.8em; height: 0.8em; border-radius: 2px; margin-right: 0.45em; vertical-align: -0.05em; }
+.key--a::before { background: var(--cnn); } .key--b::before { background: var(--clip); }
+.df__end { border-top: 1px solid var(--sc-hairline-strong); padding-top: 1.25rem; max-width: 46ch; line-height: 1.6; }
+.df__end p { margin: 0 0 1rem; } .df__end strong { color: var(--sun-light); }
+.df__links { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.df__chart { margin: 0; --name: 7.5rem; --tail: 2.6rem; }
+.df__scale { position: relative; height: 1.5rem; margin-left: var(--name); margin-right: var(--tail); font-size: var(--sc-t-xs); color: var(--sc-ink-soft); }
+.df__scale span { position: absolute; left: calc(var(--x) * 100%); transform: translateX(-50%); white-space: nowrap; }
+.df__scale span:first-child { transform: none; } .df__scale span:last-child { transform: translateX(-100%); }
+.df__coin { color: var(--sc-ink); }
+.df__rows { list-style: none; margin: 0; padding: 0; position: relative; display: grid; gap: 0.7rem; }
+.df__rows::before { /* the coin-flip rule */
+  content: ""; position: absolute; top: -0.25rem; bottom: -0.25rem; left: calc(var(--name) + (100% - var(--name) - var(--tail)) * 0.5);
+  border-left: 1px dashed color-mix(in oklab, var(--sc-ink) 55%, transparent); }
+.gen { display: grid; grid-template-columns: var(--name) 1fr var(--tail); grid-template-rows: auto auto; row-gap: 3px; align-items: center; }
+.gen__name { grid-row: 1 / 3; font-size: var(--sc-t-sm); font-weight: 500; line-height: 1.2; }
+.gen__name small { display: block; font-size: 0.72rem; font-weight: 400; letter-spacing: var(--sc-track-wide); text-transform: uppercase; color: var(--sun-light); }
+.bar { grid-column: 2; position: relative; height: 0.95rem; width: calc(var(--v) * 100%); border-radius: 0 3px 3px 0; transform-origin: left center; }
+.bar--a { background: var(--cnn); } .bar--b { background: var(--clip); }
+.bar b { position: absolute; left: calc(100% + 0.25rem); padding: 0 0.2rem; background: var(--night); border-radius: 2px; top: 50%; transform: translateY(-50%); font-size: 0.75rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.gen--flip .bar--a { background: var(--fail); }
+.gen--flip .bar--a::after { content: "worse than guessing"; position: absolute; left: calc(100% + 2.6rem); top: 50%; transform: translateY(-50%);
+  white-space: nowrap; font-size: 0.72rem; font-weight: 600; color: var(--fail); letter-spacing: 0.02em; }
+.df__chart figcaption { margin: 1rem 0 0 var(--name); font-size: var(--sc-t-xs); color: var(--sc-ink-soft); }
+
+/* Scroll-gated reveal: rows and the end card arrive once and stay. Only with JS and motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .gen { opacity: 0; transition: opacity 420ms ease-out; }
+  .js .gen .bar { transform: scaleX(0); transition: transform 700ms cubic-bezier(.2,.7,.2,1); }
+  .js .gen .bar--b { transition-delay: 120ms; }
+  .js .gen .bar b, .js .gen--flip .bar--a::after { opacity: 0; transition: opacity 300ms ease-out 650ms; }
+  .js .gen.is-in { opacity: 1; } .js .gen.is-in .bar { transform: none; } .js .gen.is-in .bar b, .js .gen--flip.is-in .bar--a::after { opacity: 1; }
+  .js .gen--flip .bar--a { background: var(--cnn); transition: transform 700ms cubic-bezier(.2,.7,.2,1), background-color 300ms ease-out 650ms; }
+  .js .gen--flip.is-in .bar--a { background: var(--fail); }
+  .js .df__end { opacity: 0; transform: translateY(14px); transition: opacity 620ms ease-out, transform 620ms ease-out; }
+  .js .df__end.is-in { opacity: 1; transform: none; }
+}
+@media (max-width: 1099px) { .df__stage { padding-left: var(--sc-gutter); } }
+@media (max-width: 860px) {
+  .df__stage { grid-template-columns: 1fr; gap: 1rem; align-content: center; padding-top: 3rem; padding-bottom: 1rem; }
+  .df__title { font-size: var(--sc-t-xl); }
+  .df__dek { margin: 0.5rem 0 0.75rem; font-size: var(--sc-t-sm); line-height: 1.5; }
+  .df__legend { margin-bottom: 0; font-size: var(--sc-t-xs); }
+  .df__text { display: contents; }
+  .df__end { order: 3; padding-top: 0.75rem; font-size: var(--sc-t-sm); line-height: 1.5; }
+  .df__end p { margin-bottom: 0.6rem; }
+  .df__chart { --name: 5.6rem; --tail: 2.2rem; }
+  .gen__name small { letter-spacing: 0.04em; font-size: 0.66rem; }
+  .df__rows { gap: 0.45rem; }
+  .bar { height: 0.7rem; } .gen__name { font-size: 0.8rem; }
+  .gen--flip .bar--a::after { content: "below chance"; left: calc(100% + 2.3rem); }
+  .df__chart figcaption { display: none; }
+}
