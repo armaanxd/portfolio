@@ -27,4 +27,7 @@ for (const f of published.filter(f => f.endsWith('.html'))) {
     const poster = v.match(/poster="([^"]+)"/); assert.ok(poster, `${f}: video without poster`);
   }
 }
+// copy accuracy: the 2.6 GB was the app's whole process, not GPU memory; ADM (0.467) is within noise of chance
+assert.ok(!/GB of GPU memory/.test(text('index.html')), 'index.html: "2.6 GB of GPU memory" is inaccurate');
+assert.ok(!/worse than guessing/.test(text('site.css')), 'site.css: "worse than guessing" overclaims for ADM');
 console.log(`check-site: ok (${published.length} published files)`);

@@ -1,5 +1,5 @@
 // Page-specific behaviour. The engine (scrollcraft.js) stays untouched.
-document.documentElement.classList.add('js');
+if (window.ScrollCraft) document.documentElement.classList.add('js'); // peak rows hide only when the engine can drive them
 (function () {
   // Folio: show the chapter the reader is in.
   var now = document.querySelector('.folio__now');
@@ -57,6 +57,9 @@ document.documentElement.classList.add('js');
   if (!act) return;
   var rows = act.querySelectorAll('.gen'), end = act.querySelector('.df__end');
   var running = false;
+  function showAll() { rows.forEach(function (r) { r.classList.add('is-in'); }); end.classList.add('is-in'); }
+  if (location.hash === '#breaks') showAll();
+  addEventListener('hashchange', function () { if (location.hash === '#breaks') showAll(); });
   function tick() {
     if (!running) return;
     var p = parseFloat(act.style.getPropertyValue('--sc-p')) || 0;

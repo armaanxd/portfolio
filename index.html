@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="scrollcraft.css">
 <link rel="stylesheet" href="site.css">
+<noscript><style>[data-sc-cue], [data-sc-in], [data-sc-in] > *, [data-sc-kinetic] * { opacity: 1 !important; transform: none !important; clip-path: none !important; }</style></noscript>
 </head>
 <body>
 
@@ -65,7 +66,7 @@
         <ol class="qf__notes">
           <li data-sc-cue="0.08 1 0.12 0">Real workouts and daily steps, read from Health Connect, earn XP, ranks and streaks. Skip a day and you pay a penalty.</li>
           <li data-sc-cue="0.34 1 0.12 0">JD, a 3D companion built with three.js, starts out unimpressed and warms up as you level.</li>
-          <li data-sc-cue="0.6 1 0.12 0">On a Samsung S23 the app kept getting killed at 2.6 GB of GPU memory. One shared renderer and a texture cap brought it to about 500 MB.</li>
+          <li data-sc-cue="0.6 1 0.12 0">On a Samsung S23 the app grew to 2.6 GB of memory and Android kept killing it. One shared renderer and a texture cap brought it to about 500 MB.</li>
         </ol>
         <p class="qf__links">
           <a class="btn btn--solid" href="https://questfit-evj.pages.dev">Live site</a>
@@ -105,7 +106,7 @@
         <ol class="df__rows"><!-- bars:start -->
           <li class="gen gen--seen" style="--i:0">
             <span class="gen__name">SD 1.4<small>trained on</small></span>
-            <span class="bar bar--a" data-auc="0.995" style="--v:0.995"><b>0.99</b></span>
+            <span class="bar bar--a" data-auc="0.995" style="--v:0.995"><b>1.00</b></span>
             <span class="bar bar--b" data-auc="0.986" style="--v:0.986"><b>0.99</b></span>
           </li>
           <li class="gen gen--seen" style="--i:1">
@@ -135,13 +136,13 @@
           </li>
           <li class="gen gen--flip" style="--i:6">
             <span class="gen__name">ADM</span>
-            <span class="bar bar--a" data-auc="0.467" style="--v:0.467"><b>0.47</b></span>
+            <span class="bar bar--a" data-auc="0.467" data-tag="coin flip" style="--v:0.467"><b>0.47</b></span>
             <span class="bar bar--b" data-auc="0.699" style="--v:0.699"><b>0.70</b></span>
           </li>
           <li class="gen gen--flip" style="--i:7">
             <span class="gen__name">BigGAN</span>
-            <span class="bar bar--a" data-auc="0.376" style="--v:0.376"><b>0.38</b></span>
-            <span class="bar bar--b" data-auc="0.675" style="--v:0.675"><b>0.68</b></span>
+            <span class="bar bar--a" data-auc="0.376" data-tag="below chance" style="--v:0.376"><b>0.38</b></span>
+            <span class="bar bar--b" data-auc="0.675" style="--v:0.675"><b>0.67</b></span>
           </li>
           <!-- bars:end --></ol>
         <figcaption>AUC on about 1,000 test images per generator. 1.0 is perfect, 0.5 is guessing.</figcaption>

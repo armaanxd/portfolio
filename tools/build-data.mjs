@@ -16,12 +16,12 @@ const data = {
 writeFileSync('data/deepfake.json', JSON.stringify(data, null, 2) + '\n');
 
 if (process.argv.includes('--html')) {
-  const f = (v) => v.toFixed(2);
+  const f = (id, M) => Number(M[id][2]).toFixed(2); // label from the raw value, not the 3dp-rounded one
   const rows = data.generators.map((g, i) => `
           <li class="gen${g.seen ? ' gen--seen' : ''}${g.a < 0.5 ? ' gen--flip' : ''}" style="--i:${i}">
             <span class="gen__name">${g.label}${g.id === 'sd14' ? '<small>trained on</small>' : g.seen ? '<small>same family</small>' : ''}</span>
-            <span class="bar bar--a" data-auc="${g.a}" style="--v:${g.a}"><b>${f(g.a)}</b></span>
-            <span class="bar bar--b" data-auc="${g.b}" style="--v:${g.b}"><b>${f(g.b)}</b></span>
+            <span class="bar bar--a" data-auc="${g.a}"${g.a < 0.5 ? ` data-tag="${g.a < 0.45 ? 'below chance' : 'coin flip'}"` : ''} style="--v:${g.a}"><b>${f(g.id, A)}</b></span>
+            <span class="bar bar--b" data-auc="${g.b}" style="--v:${g.b}"><b>${f(g.id, B)}</b></span>
           </li>`).join('');
   const html = readFileSync('index.html', 'utf8');
   const [pre, rest] = html.split('<!-- bars:start -->');

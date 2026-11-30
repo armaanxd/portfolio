@@ -21,6 +21,11 @@ if (existsSync('index.html') && readFileSync('index.html', 'utf8').includes('<!-
   const html = readFileSync('index.html', 'utf8').split('<!-- bars:start -->')[1].split('<!-- bars:end -->')[0];
   const vals = [...html.matchAll(/data-auc="([\d.]+)"/g)].map(m => Number(m[1]));
   assert.deepEqual(vals, d.generators.flatMap(g => [g.a, g.b]), 'bars in index.html drift from data');
+  const tags = Object.fromEntries([...html.matchAll(/<li class="gen[^"]*"[^>]*>\s*<span class="gen__name">([^<]+)[\s\S]*?<\/li>/g)].map(m => [m[1], (m[0].match(/data-tag="([^"]+)"/) || [])[1]]));
+  assert.equal(tags.BigGAN, 'below chance'); assert.equal(tags.ADM, 'coin flip'); assert.equal(tags.Midjourney, undefined);
+  const labels = [...html.matchAll(/<b>([\d.]+)<\/b>/g)].map(m => m[1]);
+  const raw2 = (x) => (Math.round(Number(x) * 100) / 100).toFixed(2); // label = raw CSV value at 2dp, not the 3dp value re-rounded
+  assert.deepEqual(labels, d.generators.flatMap(g => [raw2(A[g.id][2]), raw2(B[g.id][2])]), 'bar labels mis-rounded');
 }
 if (existsSync('deepfake.html') && readFileSync('deepfake.html', 'utf8').includes('<!-- table:start -->')) {
   const t = readFileSync('deepfake.html', 'utf8').split('<!-- table:start -->')[1].split('<!-- table:end -->')[0];
