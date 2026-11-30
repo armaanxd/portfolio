@@ -17,7 +17,7 @@ const body = text('index.html').split(/<body[^>]*>/)[1]
 assert.equal((body.match(/Armaan/g) || []).length, 1, 'visible "Armaan" must appear exactly once in index.html');
 for (const f of published.filter(f => f.endsWith('.html'))) {
   const h = text(f);
-  for (const [, ref] of h.matchAll(/(?:src|href|poster|data-sc-src(?:-mobile)?)="([^"]+)"/g)) {
+  for (const [, ref] of h.matchAll(/(?:src|href|poster|data-src|data-sc-src(?:-mobile)?)="([^"]+)"/g)) {
     if (/^(https?:|mailto:|#|data:)/.test(ref)) continue;
     const p = join(dirname(f), ref.split(/[?#]/)[0]);
     assert.ok(existsSync(p), `${f}: missing local file ${ref}`);
