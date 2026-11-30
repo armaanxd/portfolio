@@ -1,0 +1,64 @@
+{
+  "generators": [
+    {
+      "id": "sd14",
+      "label": "SD 1.4",
+      "seen": true,
+      "a": 0.995,
+      "b": 0.986
+    },
+    {
+      "id": "sd15",
+      "label": "SD 1.5",
+      "seen": true,
+      "a": 0.993,
+      "b": 0.984
+    },
+    {
+      "id": "wukong",
+      "label": "Wukong",
+      "seen": false,
+      "a": 0.976,
+      "b": 0.959
+    },
+    {
+      "id": "midjourney",
+      "label": "Midjourney",
+      "seen": false,
+      "a": 0.702,
+      "b": 0.907
+    },
+    {
+      "id": "glide",
+      "label": "GLIDE",
+      "seen": false,
+      "a": 0.581,
+      "b": 0.877
+    },
+    {
+      "id": "vqdm",
+      "label": "VQDM",
+      "seen": false,
+      "a": 0.569,
+      "b": 0.716
+    },
+    {
+      "id": "adm",
+      "label": "ADM",
+      "seen": false,
+      "a": 0.467,
+      "b": 0.699
+    },
+    {
+      "id": "biggan",
+      "label": "BigGAN",
+      "seen": false,
+      "a": 0.376,
+      "b": 0.675
+    }
+  ],
+  "shortcut": {
+    "raw": 1,
+    "matched": 0.52
+  }
+}
