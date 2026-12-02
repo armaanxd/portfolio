@@ -24,7 +24,7 @@
   <p class="top__who">Armaan Singh <span>ML engineer · India</span></p>
   <nav class="top__links" aria-label="Elsewhere">
     <a href="#work">Work</a>
-    <a href="deepfake.html">Write-up</a>
+    <a href="deepfake.html">Deepfake write-up</a>
     <a href="assets/Armaan_Singh_Resume.pdf">Resume</a>
     <a href="https://github.com/armaanxd">GitHub</a>
   </nav>
@@ -34,13 +34,19 @@
   <section class="hero">
     <h1>Models that still work<span>on data they have never seen.</span></h1>
     <p>2026 Bioinformatics graduate. I build machine learning for vision and healthcare, then test where it breaks.</p>
+    <p class="links hero__cta"><a class="btn btn--solid" href="mailto:armaan3371@gmail.com">Email me</a> <a class="btn" href="assets/Armaan_Singh_Resume.pdf">Resume</a> <a class="btn" href="#work">See the work</a></p>
+    <dl class="proof">
+      <div><dt>AUC on unseen Midjourney</dt><dd class="num">0.91</dd></div>
+      <div><dt>Image generators tested</dt><dd class="num">8</dd></div>
+      <div><dt>Android app memory, after fix</dt><dd class="num">2.6 GB → 500 MB</dd></div>
+    </dl>
   </section>
 
   <h2 class="list__title" id="work">Work</h2>
   <div class="list">
 
     <details class="card" name="work" open>
-      <summary><span class="card__head"><span class="card__name">AI-generated image detector</span><span class="card__meta">Nov 2026 to now · Computer vision</span></span><span class="card__chev" aria-hidden="true"></span></summary>
+      <summary><span class="card__head"><span class="card__name">AI-generated image detector</span><span class="card__meta">Nov 2026 to now · Computer vision</span></span><span class="card__key num">0.91 AUC, unseen</span><span class="card__chev" aria-hidden="true"></span></summary>
       <div class="card__body">
         <div>
           <ul>
@@ -51,7 +57,7 @@
           </ul>
           <p class="links"><a class="btn btn--solid" href="deepfake.html">Read the write-up</a> <a class="btn" href="https://github.com/armaanxd/deepfake-detector">Code</a></p>
         </div>
-        <figure class="chart" aria-label="AUC per generator for both models">
+        <figure class="chart" role="img" aria-label="Bar chart: AUC per generator. The fine-tuned ConvNeXt scores 0.99 to 1.00 on Stable Diffusion-family images but drops to 0.70 on Midjourney and 0.38 on BigGAN. The frozen CLIP probe keeps 0.67 to 0.91 on every unseen generator. Full table in the write-up.">
           <p class="chart__legend"><span class="key key--a">ConvNeXt, fine-tuned</span> <span class="key key--b">CLIP probe, frozen</span></p>
           <ol class="rows"><!-- bars:start -->
           <li class="gen gen--seen" style="--i:0">
@@ -101,7 +107,7 @@
     </details>
 
     <details class="card" name="work">
-      <summary><span class="card__head"><span class="card__name">Biomedical ML</span><span class="card__meta">2026 · Genomics, time series, NLP, drug discovery</span></span><span class="card__chev" aria-hidden="true"></span></summary>
+      <summary><span class="card__head"><span class="card__name">Biomedical ML</span><span class="card__meta">2026 · Genomics, time series, NLP, drug discovery</span></span><span class="card__key num">MAE 4.04 · F1 0.876</span><span class="card__chev" aria-hidden="true"></span></summary>
       <div class="card__body">
         <div>
           <ul>
@@ -122,7 +128,7 @@
     </details>
 
     <details class="card" name="work">
-      <summary><span class="card__head"><span class="card__name">QuestFit</span><span class="card__meta">2026 · Android app, shipped</span></span><span class="card__chev" aria-hidden="true"></span></summary>
+      <summary><span class="card__head"><span class="card__name">QuestFit</span><span class="card__meta">2026 · Android app, shipped</span></span><span class="card__key num">2.6 GB → 500 MB</span><span class="card__chev" aria-hidden="true"></span></summary>
       <div class="card__body">
         <div>
           <ul>
@@ -141,7 +147,7 @@
     </details>
 
     <details class="card" name="work">
-      <summary><span class="card__head"><span class="card__name">DocuVault</span><span class="card__meta">2026 · Private PDF search with local LLMs</span></span><span class="card__chev" aria-hidden="true"></span></summary>
+      <summary><span class="card__head"><span class="card__name">DocuVault</span><span class="card__meta">2026 · Private PDF search with local LLMs</span></span><span class="card__key num">Runs fully local</span><span class="card__chev" aria-hidden="true"></span></summary>
       <div class="card__body card__body--text">
         <div>
           <ul>
@@ -154,7 +160,7 @@
     </details>
 
     <details class="card" name="work">
-      <summary><span class="card__head"><span class="card__name">Clinical Trial Matcher</span><span class="card__meta">2026 · Healthcare backend</span></span><span class="card__chev" aria-hidden="true"></span></summary>
+      <summary><span class="card__head"><span class="card__name">Clinical Trial Matcher</span><span class="card__meta">2026 · Healthcare backend</span></span><span class="card__key num">Explainable ranking</span><span class="card__chev" aria-hidden="true"></span></summary>
       <div class="card__body card__body--text">
         <div>
           <ul>
