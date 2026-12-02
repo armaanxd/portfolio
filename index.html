@@ -42,20 +42,43 @@
     </dl>
   </section>
 
+  <h2 class="list__title">Experience</h2>
+  <div class="list">
+    <details class="card" name="exp">
+      <summary><span class="card__head"><span class="card__name">Ardent Computech</span><span class="card__meta">Dec 2025 to Jun 2026 · Machine learning intern</span></span><span class="card__chev" aria-hidden="true"></span></summary>
+      <div class="card__body card__body--text"><ul>
+        <li>Built a text spam classifier end to end: cleaning, feature engineering, training and evaluation.</li>
+        <li>Compared several classical models on precision and recall and tuned preprocessing to balance the two.</li>
+      </ul></div>
+    </details>
+    <details class="card" name="exp">
+      <summary><span class="card__head"><span class="card__name">University research lab</span><span class="card__meta">May to Jul 2024 · Student research intern</span></span><span class="card__chev" aria-hidden="true"></span></summary>
+      <div class="card__body card__body--text"><ul>
+        <li>Differential expression analysis on female-infertility datasets from GEO, with reproducible normalisation.</li>
+        <li>Reported results to faculty with volcano plots and heatmaps.</li>
+      </ul></div>
+    </details>
+    <details class="card" name="exp">
+      <summary><span class="card__head"><span class="card__name">B.Tech in Bioinformatics</span><span class="card__meta">2022 to 2026</span></span><span class="card__chev" aria-hidden="true"></span></summary>
+      <div class="card__body card__body--text"><ul>
+        <li>Genomics, biostatistics and programming, which is why most of my side projects are biomedical.</li>
+      </ul></div>
+    </details>
+  </div>
+
   <h2 class="list__title" id="work">Work</h2>
   <div class="list">
 
     <details class="card" name="work" open>
-      <summary><span class="card__head"><span class="card__name">AI-generated image detector</span><span class="card__meta">Nov 2026 to now · Computer vision</span></span><span class="card__key num">0.91 AUC, unseen</span><span class="card__chev" aria-hidden="true"></span></summary>
+      <summary><span class="card__head"><span class="card__name">AI-generated image detector</span><span class="card__meta">Nov 2026 · Computer vision</span></span><span class="card__key num">0.91 AUC, unseen</span><span class="card__chev" aria-hidden="true"></span></summary>
       <div class="card__body">
         <div>
           <ul>
             <li>Trained two detectors on Stable Diffusion 1.4 fakes, then tested both on <strong>8 generators</strong> from GenImage.</li>
             <li>A frozen CLIP ViT-L/14 probe held up: <strong class="num">0.91</strong> AUC on unseen Midjourney against <span class="num">0.70</span> for a fine-tuned ConvNeXt, which fell below chance on BigGAN.</li>
             <li>File metadata alone scored a perfect <span class="num">1.00</span>, so a model could have learned JPEG settings. After matching formats it fell to <span class="num">0.52</span>.</li>
-            <li>Now porting it to run in the browser with no server: re-quantized CLIP to 8-bit per channel, keeping <span class="num">0.84</span> AUC.</li>
           </ul>
-          <p class="links"><a class="btn btn--solid" href="deepfake.html">Read the write-up</a> <a class="btn" href="https://github.com/armaanxd/deepfake-detector">Code</a></p>
+          <p class="links"><a class="btn btn--solid" href="deepfake.html">Read the write-up</a> <a class="btn" href="https://colab.research.google.com/github/armaanxd/deepfake-detector/blob/main/notebooks/demo_colab.ipynb">Try it in Colab</a> <a class="btn" href="https://github.com/armaanxd/deepfake-detector">Code</a></p>
         </div>
         <figure class="chart" role="img" aria-label="Bar chart: AUC per generator. The fine-tuned ConvNeXt scores 0.99 to 1.00 on Stable Diffusion-family images but drops to 0.70 on Midjourney and 0.38 on BigGAN. The frozen CLIP probe keeps 0.67 to 0.91 on every unseen generator. Full table in the write-up.">
           <p class="chart__legend"><span class="key key--a">ConvNeXt, fine-tuned</span> <span class="key key--b">CLIP probe, frozen</span></p>
@@ -173,29 +196,6 @@
     </details>
   </div>
 
-  <h2 class="list__title">Experience</h2>
-  <div class="list">
-    <details class="card" name="exp">
-      <summary><span class="card__head"><span class="card__name">Ardent Computech</span><span class="card__meta">Dec 2025 to Jun 2026 · Machine learning intern</span></span><span class="card__chev" aria-hidden="true"></span></summary>
-      <div class="card__body card__body--text"><ul>
-        <li>Built a text spam classifier end to end: cleaning, feature engineering, training and evaluation.</li>
-        <li>Compared several classical models on precision and recall and tuned preprocessing to balance the two.</li>
-      </ul></div>
-    </details>
-    <details class="card" name="exp">
-      <summary><span class="card__head"><span class="card__name">University research lab</span><span class="card__meta">May to Jul 2024 · Student research intern</span></span><span class="card__chev" aria-hidden="true"></span></summary>
-      <div class="card__body card__body--text"><ul>
-        <li>Differential expression analysis on female-infertility datasets from GEO, with reproducible normalisation.</li>
-        <li>Reported results to faculty with volcano plots and heatmaps.</li>
-      </ul></div>
-    </details>
-    <details class="card" name="exp">
-      <summary><span class="card__head"><span class="card__name">B.Tech in Bioinformatics</span><span class="card__meta">2022 to 2026</span></span><span class="card__chev" aria-hidden="true"></span></summary>
-      <div class="card__body card__body--text"><ul>
-        <li>Genomics, biostatistics and programming, which is why most of my side projects are biomedical.</li>
-      </ul></div>
-    </details>
-  </div>
 
   <section class="close" id="contact">
     <h2>Looking for my first ML role.<span>Based in India.</span></h2>
