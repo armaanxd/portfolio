@@ -1,53 +1,37 @@
-// Browser checks (Playwright + Brave/Chrome at SCROLLCRAFT_CHROME) against a running server at BASE (default localhost:4500).
+// Browser checks (Playwright + a Chromium at SCROLLCRAFT_CHROME) against a running server at BASE (default localhost:4500).
 import { chromium } from 'playwright-core';
 import assert from 'node:assert/strict';
 const BASE = process.env.BASE || 'http://localhost:4500/';
 const b = await chromium.launch({ executablePath: process.env.SCROLLCRAFT_CHROME });
 const fails = [];
 const t = async (name, fn) => { try { await fn(); console.log('ok  ', name); } catch (e) { fails.push(name); console.log('FAIL', name, '-', e.message.split('\n')[0]); } };
-const scrollPeak = async (p, frac) => {
-  await p.evaluate(f => { const a = document.getElementById('breaks'); const top = a.getBoundingClientRect().top + scrollY;
-    scrollTo(0, top + (a.offsetHeight - innerHeight) * f); }, frac);
-  await p.waitForTimeout(1500);
-};
 
-// 1. Peak CTAs must be on-screen at short phone heights once the end card is in.
-for (const [w, h] of [[390, 664], [375, 667], [360, 640]]) await t(`peak CTAs visible at ${w}x${h}`, async () => {
-  const p = await b.newPage({ viewport: { width: w, height: h } });
-  await p.goto(BASE); await p.waitForTimeout(500); await scrollPeak(p, 0.95);
-  const r = await p.evaluate(() => { const s = document.querySelector('#breaks .df__stage').getBoundingClientRect();
-    const l = document.querySelector('#breaks .df__links').getBoundingClientRect(); const ti = document.querySelector('.df__title').getBoundingClientRect();
-    return { lb: l.bottom, sb: s.bottom, tt: ti.top, ft: document.querySelector('.folio').getBoundingClientRect().bottom }; });
-  assert.ok(r.lb <= r.sb, `links bottom ${r.lb} > stage bottom ${r.sb}`);
-  assert.ok(r.tt >= r.ft, `title top ${r.tt} under folio bar ${r.ft}`);
-  await p.close();
+// 1. No horizontal overflow at phone and desktop widths, on both pages, with every card open.
+for (const page of ['', 'deepfake.html']) for (const w of [360, 390, 1280]) await t(`no sideways scroll on /${page} at ${w}px`, async () => {
+  const p = await b.newPage({ viewport: { width: w, height: 800 } });
+  await p.goto(BASE + page);
+  await p.evaluate(() => document.querySelectorAll('details').forEach(d => { d.removeAttribute('name'); d.open = true; }));
+  await p.waitForTimeout(400);
+  const over = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+  assert.ok(over <= 0, `overflows by ${over}px`); await p.close();
 });
 
-// 3. Tabbing onto the peak's links reveals them.
-await t('focused peak link is visible', async () => {
+// 2. The deepfake card is open on load and shows all 8 chart rows; opening another card closes it.
+await t('cards: first open, exclusive accordion', async () => {
   const p = await b.newPage({ viewport: { width: 1280, height: 800 } });
-  await p.goto(BASE); await p.waitForTimeout(500);
-  await p.focus('#breaks .df__links a'); await p.waitForTimeout(800);
-  const op = await p.evaluate(() => getComputedStyle(document.querySelector('#breaks .df__end')).opacity);
-  assert.equal(op, '1'); await p.close();
+  await p.goto(BASE);
+  assert.equal(await p.locator('.gen:visible').count(), 8);
+  await p.locator('details.card[name="work"] summary').nth(2).click(); await p.waitForTimeout(400);
+  const open = await p.evaluate(() => [...document.querySelectorAll('details[name="work"]')].map(d => d.open));
+  assert.deepEqual(open, [false, false, true, false, false]); await p.close();
 });
 
-// 5. Without JS, the hero, QuestFit notes and contact are readable.
-await t('readable with JS disabled', async () => {
-  const c = await b.newContext({ javaScriptEnabled: false, viewport: { width: 1280, height: 800 } });
-  const p = await c.newPage(); await p.goto(BASE);
-  const ops = await p.evaluate(() => ['.title__copy', '.qf__notes li:last-child', '.breath__line', '.close__title', '.close__text', '.gen']
-    .map(s => [s, getComputedStyle(document.querySelector(s)).opacity]));
-  for (const [s, o] of ops) assert.equal(o, '1', `${s} opacity ${o}`);
-  await c.close();
-});
-
-// 6. Landing on #breaks (folio link, write-up back link) shows the chart, not empty axes.
-await t('landing on #breaks shows the rows', async () => {
+// 3. Keyboard: a card summary is focusable and Enter toggles it.
+await t('keyboard toggles a card', async () => {
   const p = await b.newPage({ viewport: { width: 1280, height: 800 } });
-  await p.goto(BASE + 'index.html#breaks'); await p.waitForTimeout(1500);
-  const n = await p.evaluate(() => document.querySelectorAll('#breaks .gen.is-in').length);
-  assert.equal(n, 8, `${n} of 8 rows shown`); await p.close();
+  await p.goto(BASE);
+  await p.focus('details[name="exp"] summary'); await p.keyboard.press('Enter');
+  assert.ok(await p.evaluate(() => document.querySelector('details[name="exp"]').open)); await p.close();
 });
 
 await b.close();

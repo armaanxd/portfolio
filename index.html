@@ -4,106 +4,56 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Armaan Singh · ML engineer</title>
-<meta name="description" content="ML engineer. I build models, then test where they break. QuestFit, a deepfake detector tested on eight generators, and more.">
-<meta name="theme-color" content="#140A0E">
+<meta name="description" content="ML engineer, new grad 2026. Models tested on data they have never seen: a deepfake detector across eight generators, biomedical ML, and shipped apps.">
+<meta name="theme-color" content="#0A0B0D">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Armaan Singh · ML engineer">
-<meta property="og:description" content="ML engineer. I build models, then test where they break.">
+<meta property="og:description" content="ML engineer, new grad 2026. I build models, then test where they break.">
 <meta property="og:url" content="https://armaansingh.pages.dev/">
 <meta property="og:image" content="https://armaansingh.pages.dev/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="scrollcraft.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="site.css">
-<noscript><style>[data-sc-cue], [data-sc-in], [data-sc-in] > *, [data-sc-kinetic] * { opacity: 1 !important; transform: none !important; clip-path: none !important; }</style></noscript>
 </head>
 <body>
 
-<span data-sc-progress></span>
+<header class="top">
+  <p class="top__who">Armaan Singh <span>ML engineer · India, remote OK</span></p>
+  <nav class="top__links" aria-label="Elsewhere">
+    <a href="#work">Work</a>
+    <a href="deepfake.html">Write-up</a>
+    <a href="assets/Armaan_Singh_Resume.pdf">Resume</a>
+    <a href="https://github.com/armaanxd">GitHub</a>
+  </nav>
+</header>
 
-<nav class="folio" aria-label="Chapters">
-  <a class="folio__now" href="#top"><span class="folio__n">00</span> <span class="folio__t">Title</span></a>
-  <ol class="folio__list">
-    <li><a href="#questfit">01 QuestFit</a></li>
-    <li><a href="#breaks">02 Where models break</a></li>
-    <li><a href="#work">03 Other work</a></li>
-    <li><a href="#contact">04 Contact</a></li>
-  </ol>
-</nav>
-
-<main id="top">
-
-  <!-- 0 · TITLE PAGE: pin + parallax. The sun sets behind the ridge as you scroll. -->
-  <section class="title" data-sc-act="pin" data-sc-span="1.5" data-folio="00|Title">
-    <div data-sc-stage class="title__stage">
-      <div class="title__sky" aria-hidden="true"></div>
-      <img class="title__sun" src="assets/hero/sun.svg" alt="" data-sc-parallax="2.4">
-      <div class="title__haze" aria-hidden="true" data-sc-parallax="0.9"></div>
-      <img class="title__far" src="assets/hero/ridge-far.svg" alt="" data-sc-parallax="0.5">
-      <img class="title__near" src="assets/hero/ridge-near.svg" alt="" data-sc-parallax="-0.9">
-      <div class="title__copy" data-sc-cue="0 0.82 0">
-        <p class="title__kicker">Portfolio, 2026</p>
-        <h1 class="title__name">Armaan Singh</h1>
-        <p class="title__lede">ML engineer. I build models, then test where they break.</p>
-        <p class="title__links">
-          <a class="btn btn--solid" href="mailto:armaan3371@gmail.com">Email me</a>
-          <a class="btn" href="assets/Armaan_Singh_Resume.pdf">Resume</a>
-          <a class="btn" href="https://github.com/armaanxd">GitHub</a>
-        </p>
-      </div>
-    </div>
+<main>
+  <section class="hero">
+    <h1>Models that still work<span>on data they have never seen.</span></h1>
+    <p>2026 Bioinformatics graduate. I build machine learning for vision and healthcare, then test where it breaks.</p>
   </section>
 
-  <!-- 1 · QUESTFIT: pinned scrub. The real app plays under the reader's scroll. -->
-  <section id="questfit" class="qf" data-sc-act="pin" data-sc-span="2.4" data-folio="01|QuestFit">
-    <div data-sc-stage class="qf__stage">
-      <div class="qf__copy">
-        <h2 class="qf__title">QuestFit</h2>
-        <p class="qf__dek">A fitness RPG for Android. I designed it, built it, signed it and shipped it.</p>
-        <ol class="qf__notes">
-          <li data-sc-cue="0.08 1 0.12 0">Real workouts and daily steps, read from Health Connect, earn XP, ranks and streaks. Skip a day and you pay a penalty.</li>
-          <li data-sc-cue="0.34 1 0.12 0">JD, a 3D companion built with three.js, starts out unimpressed and warms up as you level.</li>
-          <li data-sc-cue="0.6 1 0.12 0">On a Samsung S23 the app grew to 2.6 GB of memory and Android kept killing it. One shared renderer and a texture cap brought it to about 500 MB.</li>
-        </ol>
-        <p class="qf__links">
-          <a class="btn btn--solid" href="https://questfit-evj.pages.dev">Live site</a>
-          <a class="btn" href="https://questfit-evj.pages.dev/assets/questfit.apk">Download APK</a>
-          <a class="btn" href="https://github.com/armaanxd/questfit">Code</a>
-        </p>
-      </div>
-      <figure class="qf__phone">
-        <video class="qf__video" muted playsinline preload="none" poster="assets/questfit/tour-poster.webp"
-               data-src="assets/questfit/tour.mp4" aria-label="QuestFit app tour: dashboard, quests, character and stats screens"></video>
-        <figcaption>The real app, screen-recorded.</figcaption>
-      </figure>
-    </div>
-  </section>
+  <h2 class="list__title" id="work">Work</h2>
+  <div class="list">
 
-  <!-- 2 · INTERTITLE: authored silence before the peak. -->
-  <section class="breath sc-section" data-sc-act="flow" data-folio="02|Where models break">
-    <div class="sc-wrap breath__wrap" data-sc-in>
-      <p class="breath__line" data-sc-kinetic="lines">Shipping an app taught me to test on the real device. Then I asked a model the same question: does it still work somewhere new?</p>
-    </div>
-  </section>
-
-  <!-- 3 · PEAK: pinned. Generators arrive under the scroll; the fine-tuned CNN sinks below chance, CLIP holds. -->
-  <section id="breaks" class="df" data-sc-act="pin" data-sc-span="3.6" data-folio="02|Where models break">
-    <div data-sc-stage class="df__stage">
-      <div class="df__text">
-        <h2 class="df__title">Trained on one generator. Tested on eight.</h2>
-        <p class="df__dek">A deepfake detector only matters on fakes it has never seen. I trained two models on Stable Diffusion 1.4 images, then tested both on eight generators from the GenImage dataset.</p>
-        <p class="df__legend"><span class="key key--a">ConvNeXt, fine-tuned</span> <span class="key key--b">CLIP ViT-L/14, frozen probe</span></p>
-        <div class="df__end">
-          <p><strong>One more catch.</strong> File metadata alone scored <span class="num">1.00</span> AUC, so a model could have learned JPEG settings instead of fakes. After I matched formats it fell to <span class="num">0.52</span>. The scores here measure the images.</p>
-          <p class="df__links"><a class="btn btn--solid" href="deepfake.html">Read the write-up</a> <a class="btn" href="https://github.com/armaanxd/deepfake-detector">Code</a></p>
+    <details class="card" name="work" open>
+      <summary><span class="card__head"><span class="card__name">AI-generated image detector</span><span class="card__meta">Nov 2026 to now · Computer vision</span></span><span class="card__chev" aria-hidden="true"></span></summary>
+      <div class="card__body">
+        <div>
+          <ul>
+            <li>Trained two detectors on Stable Diffusion 1.4 fakes, then tested both on <strong>8 generators</strong> from GenImage.</li>
+            <li>A frozen CLIP ViT-L/14 probe held up: <strong class="num">0.91</strong> AUC on unseen Midjourney against <span class="num">0.70</span> for a fine-tuned ConvNeXt, which fell below chance on BigGAN.</li>
+            <li>File metadata alone scored a perfect <span class="num">1.00</span>, so a model could have learned JPEG settings. After matching formats it fell to <span class="num">0.52</span>.</li>
+            <li>Now porting it to run in the browser with no server: re-quantized CLIP to 8-bit per channel, keeping <span class="num">0.84</span> AUC.</li>
+          </ul>
+          <p class="links"><a class="btn btn--solid" href="deepfake.html">Read the write-up</a> <a class="btn" href="https://github.com/armaanxd/deepfake-detector">Code</a></p>
         </div>
-      </div>
-      <figure class="df__chart" aria-label="AUC per generator for both models">
-        <div class="df__scale" aria-hidden="true"><span style="--x:0">0</span><span class="df__coin" style="--x:.5">0.5 coin flip</span><span style="--x:1">1.0</span></div>
-        <ol class="df__rows"><!-- bars:start -->
+        <figure class="chart" aria-label="AUC per generator for both models">
+          <p class="chart__legend"><span class="key key--a">ConvNeXt, fine-tuned</span> <span class="key key--b">CLIP probe, frozen</span></p>
+          <ol class="rows"><!-- bars:start -->
           <li class="gen gen--seen" style="--i:0">
             <span class="gen__name">SD 1.4<small>trained on</small></span>
             <span class="bar bar--a" data-auc="0.995" style="--v:0.995"><b>1.00</b></span>
@@ -145,50 +95,112 @@
             <span class="bar bar--b" data-auc="0.675" style="--v:0.675"><b>0.67</b></span>
           </li>
           <!-- bars:end --></ol>
-        <figcaption>AUC on about 1,000 test images per generator. 1.0 is perfect, 0.5 is guessing.</figcaption>
-      </figure>
-    </div>
-  </section>
+          <figcaption>AUC on about 1,000 test images per generator. 1.0 is perfect, 0.5 is guessing.</figcaption>
+        </figure>
+      </div>
+    </details>
 
-  <!-- 4 · OTHER WORK: an index, each row wiped in. -->
-  <section id="work" class="work sc-section" data-sc-act="flow" data-folio="03|Other work">
-    <div class="sc-wrap work__wrap">
-      <h2 class="work__title">Other work</h2>
-      <ul class="work__list">
-        <li data-sc-reveal="right" data-sc-reveal-at="0.02 0.3"><a href="https://github.com/armaanxd/docuvault">
-          <span class="work__name">DocuVault</span>
-          <span class="work__what">Ask questions of your own PDFs, answered by a local Llama 3.1 that cites its sources. Nothing leaves your machine. Next.js, SQLite, Ollama.</span>
-          <span class="work__go">Code</span></a></li>
-        <li data-sc-reveal="right" data-sc-reveal-at="0.1 0.38"><a href="https://github.com/armaanxd/clinical-trial-matcher">
-          <span class="work__name">Clinical Trial Matcher</span>
-          <span class="work__what">Paste a patient summary, get ranked ClinicalTrials.gov studies with the eligibility reasons spelled out and a PDF report. FastAPI, SQLAlchemy, Docker.</span>
-          <span class="work__go">Code</span></a></li>
-        <li data-sc-reveal="right" data-sc-reveal-at="0.18 0.46"><a href="https://github.com/armaanxd/blood-glucose-prediction">
-          <span class="work__name">Glucose forecasting</span>
-          <span class="work__what">An LSTM trained on 17,280 continuous glucose monitor readings. <span class="num">MAE 4.04 mg/dL, R² 0.965.</span></span>
-          <span class="work__go">Code</span></a></li>
-      </ul>
-      <p class="work__also">Also, in private repos: BioBERT disease NER (<span class="num">F1 0.876</span>), a TCGA breast-cancer subtype classifier (<span class="num">87.5%</span> accuracy) and an RDKit + XGBoost drug-target affinity model (<span class="num">R² 0.757</span>).</p>
-    </div>
-  </section>
+    <details class="card" name="work">
+      <summary><span class="card__head"><span class="card__name">Biomedical ML</span><span class="card__meta">2026 · Genomics, time series, NLP, drug discovery</span></span><span class="card__chev" aria-hidden="true"></span></summary>
+      <div class="card__body">
+        <div>
+          <ul>
+            <li>LSTM blood-glucose forecasting on 17,280 CGM readings over 60 days, against GRU and plain RNN baselines.</li>
+            <li>Breast cancer PAM50 subtypes from TCGA RNA-seq (956 tumours), 5-fold cross-validation across SVM, logistic regression and random forest.</li>
+            <li>BioBERT fine-tuned for disease entity recognition on BC5CDR.</li>
+            <li>Drug–target binding affinity from Morgan fingerprints with XGBoost (20 drugs, 10 targets).</li>
+          </ul>
+          <p class="links"><a class="btn" href="https://github.com/armaanxd/blood-glucose-prediction">Glucose code</a></p>
+        </div>
+        <dl class="stats">
+          <div><dt>Glucose forecast</dt><dd>4.04 <small>MAE mg/dL · plain RNN 5.54</small></dd></div>
+          <div><dt>Cancer subtypes</dt><dd>87.5% <small>accuracy, 5-fold CV</small></dd></div>
+          <div><dt>Disease NER</dt><dd>0.876 <small>F1 · BERT baseline ~0.856</small></dd></div>
+          <div><dt>Binding affinity</dt><dd>0.76 <small>test R²</small></dd></div>
+        </dl>
+      </div>
+    </details>
 
-  <!-- 5 · CLOSE: the colophon plate. Running-text CTA, nothing fades out. -->
-  <section id="contact" class="close sc-section" data-sc-act="flow" data-folio="04|Contact">
-    <div class="sc-wrap close__wrap" data-sc-in data-sc-stagger="60">
-      <h2 class="close__title">Looking for my first ML role, remote or in India.</h2>
-      <p class="close__text">Email me at <a href="mailto:armaan3371@gmail.com">armaan3371@gmail.com</a>, read my <a href="assets/Armaan_Singh_Resume.pdf">resume</a>, or see everything on <a href="https://github.com/armaanxd">GitHub</a>.</p>
-      <dl class="close__facts">
-        <div><dt>Education</dt><dd>B.Tech in Bioinformatics, Amity University, New Delhi, 2022 to 2026.</dd></div>
-        <div><dt>Experience</dt><dd>ML intern at Ardent Computech, Dec 2025 to Jun 2026: built a real-time spam filter end to end. Research intern at Amity University, summer 2024: gene-expression analysis on GEO datasets.</dd></div>
-      </dl>
-      <p class="close__colophon">Hand-built in HTML, CSS and a little JavaScript. No cookies. Visits are counted with Cloudflare Web Analytics, which does not track you across sites.</p>
-    </div>
-  </section>
+    <details class="card" name="work">
+      <summary><span class="card__head"><span class="card__name">QuestFit</span><span class="card__meta">2026 · Android app, shipped</span></span><span class="card__chev" aria-hidden="true"></span></summary>
+      <div class="card__body">
+        <div>
+          <ul>
+            <li>A fitness RPG: workouts and daily steps from Health Connect earn XP, ranks and streaks. Skip a day and you pay a penalty.</li>
+            <li>On a Samsung S23 the app grew to a <strong>2.6 GB</strong> process and Android kept killing it. One shared renderer and a texture cap brought it to about <strong>500 MB</strong>.</li>
+            <li>Designed, built, signed and released as an APK on its own website.</li>
+          </ul>
+          <p class="links"><a class="btn btn--solid" href="https://questfit-evj.pages.dev">Live site</a> <a class="btn" href="https://questfit-evj.pages.dev/assets/questfit.apk">Download APK</a> <a class="btn" href="https://github.com/armaanxd/questfit">Code</a></p>
+        </div>
+        <figure class="phone">
+          <video controls muted playsinline preload="none" poster="assets/questfit/tour-poster.webp" src="assets/questfit/tour.mp4"
+                 aria-label="QuestFit app tour: dashboard, quests, character and stats screens"></video>
+          <figcaption>The real app, screen-recorded.</figcaption>
+        </figure>
+      </div>
+    </details>
 
+    <details class="card" name="work">
+      <summary><span class="card__head"><span class="card__name">DocuVault</span><span class="card__meta">2026 · Private PDF search with local LLMs</span></span><span class="card__chev" aria-hidden="true"></span></summary>
+      <div class="card__body card__body--text">
+        <div>
+          <ul>
+            <li>Ask questions of your own PDFs and get answers that cite their source passages, from a local Llama 3.1 via Ollama. Nothing leaves your machine.</li>
+            <li>Text extraction, chunking, embeddings and cosine-similarity retrieval, with chat history in SQLite. Next.js and TypeScript.</li>
+          </ul>
+          <p class="links"><a class="btn" href="https://github.com/armaanxd/docuvault">Code</a></p>
+        </div>
+      </div>
+    </details>
+
+    <details class="card" name="work">
+      <summary><span class="card__head"><span class="card__name">Clinical Trial Matcher</span><span class="card__meta">2026 · Healthcare backend</span></span><span class="card__chev" aria-hidden="true"></span></summary>
+      <div class="card__body card__body--text">
+        <div>
+          <ul>
+            <li>Paste a patient summary and get ClinicalTrials.gov studies ranked by an explainable score, with every match reason and eligibility warning spelled out.</li>
+            <li>Saved cases and PDF reports. FastAPI, SQLAlchemy, Docker.</li>
+          </ul>
+          <p class="links"><a class="btn" href="https://github.com/armaanxd/clinical-trial-matcher">Code</a></p>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <h2 class="list__title">Experience</h2>
+  <div class="list">
+    <details class="card" name="exp">
+      <summary><span class="card__head"><span class="card__name">Ardent Computech</span><span class="card__meta">Dec 2025 to Jun 2026 · Machine learning intern</span></span><span class="card__chev" aria-hidden="true"></span></summary>
+      <div class="card__body card__body--text"><ul>
+        <li>Built a text spam classifier end to end: cleaning, feature engineering, training and evaluation.</li>
+        <li>Compared several classical models on precision and recall and tuned preprocessing to balance the two.</li>
+      </ul></div>
+    </details>
+    <details class="card" name="exp">
+      <summary><span class="card__head"><span class="card__name">Amity University</span><span class="card__meta">May to Jul 2024 · Student research intern</span></span><span class="card__chev" aria-hidden="true"></span></summary>
+      <div class="card__body card__body--text"><ul>
+        <li>Differential expression analysis on female-infertility datasets from GEO, with reproducible normalisation.</li>
+        <li>Reported results to faculty with volcano plots and heatmaps.</li>
+      </ul></div>
+    </details>
+    <details class="card" name="exp">
+      <summary><span class="card__head"><span class="card__name">B.Tech in Bioinformatics</span><span class="card__meta">2022 to 2026 · Amity University, New Delhi</span></span><span class="card__chev" aria-hidden="true"></span></summary>
+      <div class="card__body card__body--text"><ul>
+        <li>Genomics, biostatistics and programming, which is why most of my side projects are biomedical.</li>
+      </ul></div>
+    </details>
+  </div>
+
+  <section class="close" id="contact">
+    <h2>Looking for my first ML role.<span>Remote, or anywhere in India.</span></h2>
+    <p class="links"><a class="btn btn--solid" href="mailto:armaan3371@gmail.com">Email me</a> <a class="btn" href="assets/Armaan_Singh_Resume.pdf">Resume</a> <a class="btn" href="https://github.com/armaanxd">GitHub</a></p>
+  </section>
 </main>
 
-<script src="scrollcraft.js"></script>
-<script>ScrollCraft.mount(document.body);</script>
-<script src="site.js"></script>
+<footer class="foot">
+  <span>Hand-built in HTML and CSS. No JavaScript, no cookies.</span>
+  <span>Visits counted with Cloudflare Web Analytics, which does not track you across sites.</span>
+</footer>
+
 </body>
 </html>
